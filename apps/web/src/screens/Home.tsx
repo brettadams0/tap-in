@@ -13,7 +13,7 @@ function ReturnBar() {
         Skip to content
       </a>
       <nav className="ba-bar" aria-label="Brett Adams">
-        <a className="ba-home" href="https://brettadams.ca/#tap-in">
+        <a className="ba-home" href="https://brettadams.ca/#projects">
           <span aria-hidden="true">←</span> Brett Adams
         </a>
         <span className="ba-here">Tap In</span>
