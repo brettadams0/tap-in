@@ -12,3 +12,4 @@ test-results
 .lighthouseci/
 # Windows/MSYS tools write these when they crash; never source
 *.stackdump
+.context/
