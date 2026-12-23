@@ -5,7 +5,10 @@
   "buildCommand": "vite build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!assets/|fonts/|favicon|manifest|icon).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|fonts/|og/|spine/|favicon|manifest|icon).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {

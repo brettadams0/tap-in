@@ -6,18 +6,59 @@
     <meta name="theme-color" content="#15100D" />
     <meta
       name="description"
-      content="Tap In: a party drinking game for 5 phones. No app, no logins."
+      content="Tap In is a party game for 3–8 players. Play mini-games together in your phone browsers without installing an app or signing in."
     />
     <meta property="og:title" content="Tap In" />
-    <meta property="og:description" content="Party game for your phones. Tap in, then Drink." />
+    <meta
+      property="og:description"
+      content="Tap In is a party game for 3–8 players. Play mini-games together in your phone browsers without installing an app or signing in."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tap-in-omega.vercel.app/" />
+    <meta property="og:image" content="https://tap-in-omega.vercel.app/og/tap-in.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Tap In wordmark beside a live Would You Rather round with two voting cards."
+    />
+    <link rel="canonical" href="https://tap-in-omega.vercel.app/" />
+    <link rel="stylesheet" href="/spine/spine.css" />
+    <script src="/spine/spine.js"></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Tap In</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://tap-in-omega.vercel.app/#app",
+        "url": "https://tap-in-omega.vercel.app/",
+        "name": "Tap In",
+        "description": "A party game for 3–8 players, played together in phone browsers.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript for interaction",
+        "isAccessibleForFree": true,
+        "image": "https://tap-in-omega.vercel.app/og/tap-in.png",
+        "author": { "@id": "https://brettadams.ca/#person" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main class="screen home-fallback">
+          <h1>Tap In</h1>
+          <p>Tap In is a party game for 3–8 players. Enable JavaScript to create or join a room.</p>
+          <p><a href="https://brettadams.ca/#projects">← Brett Adams</a></p>
+          <p><a href="https://github.com/brettadams0/tap-in">Source</a></p>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

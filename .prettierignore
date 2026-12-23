@@ -7,3 +7,5 @@ test-results
 docs/SPEC.md
 design/styletile.html
 AGENTS.md
+apps/web/public/spine/
+.context/

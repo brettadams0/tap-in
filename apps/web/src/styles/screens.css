@@ -26,8 +26,46 @@
 }
 
 /* home */
+.home-page {
+  --ba-bar-bg: var(--stout);
+  --ba-bar-fg: var(--foam);
+  --ba-bar-rule: var(--stout-3);
+  --ba-focus: var(--foam);
+  --ba-sans: var(--body);
+  padding-top: var(--safe-top);
+}
+.home-page :is(.ba-links a, .ba-more summary) {
+  justify-content: center;
+  min-width: 44px;
+}
+.home-page .ba-skip:focus {
+  top: var(--safe-top);
+}
+.home-page :focus-visible {
+  outline-color: var(--ba-focus);
+}
+.home-page .home {
+  min-height: calc(100dvh - var(--safe-top) - var(--ba-bar-h));
+  padding-top: 16px;
+}
+.home-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
 .home-hero {
   margin-top: 12vh;
+}
+.home-hero .logo {
+  flex-wrap: wrap;
+  font-size: clamp(64px, 25vw, 128px);
+}
+@media (min-width: 480px) {
+  .home-hero .logo {
+    flex-wrap: nowrap;
+    font-size: clamp(72px, 26vw, 128px);
+  }
 }
 .home-tag {
   font-size: 20px;
