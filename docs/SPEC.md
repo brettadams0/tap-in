@@ -4,7 +4,7 @@ Oct 2, 2026 · @Brett
 
 ## What it is
 
-Tap In is a browser-based party drinking game for 5 strangers, each playing on their own phone, with no TV, no app install and no accounts. Players join a room by link, QR or 4-letter code, and a rotating "party mix" of 11 mini-games tells losers to **Drink**.
+Tap In is a browser-based party game for 5 strangers, each playing on their own phone, with no TV, no app install and no accounts. Players join a room by link, QR or 4-letter code, and a rotating "party mix" of 11 mini-games tells losers to **Drink**.
 
 **Naming:** the product name is **Tap In** everywhere players see it (title screen, tab title, share text, docs). The GitHub repo is `tap-in`, and package names, deploy project names and the default room-link domain use `tap-in`.
 
