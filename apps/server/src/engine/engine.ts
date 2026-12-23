@@ -181,9 +181,12 @@ export class RoomEngine {
   }
 
   alarm(): void {
-    if (!this.tick()) return;
-    if (!this.dirty) this.deps.setAlarm(this.nextAlarm());
-    this.commit();
+    // One clock reading for the whole call: a deadline that falls between two readings would be
+    // neither run by runTimers nor kept by nextAlarm, and the phase would hang until a message.
+    const now = this.deps.now();
+    if (!this.tick(now)) return;
+    if (!this.dirty) this.deps.setAlarm(this.nextAlarm(now));
+    this.commit(now);
   }
 
   /**
@@ -193,8 +196,7 @@ export class RoomEngine {
    * deadline but before its alarm would otherwise replace that alarm and strand the phase.
    * Returns false once the room has expired.
    */
-  private tick(): boolean {
-    const now = this.deps.now();
+  private tick(now = this.deps.now()): boolean {
     for (const p of this.state.players) {
       if (
         p.status === 'active' &&
@@ -223,7 +225,7 @@ export class RoomEngine {
       return false;
     }
     this.presenceChanged();
-    this.runTimers();
+    this.runTimers(now);
     return true;
   }
 
@@ -607,10 +609,9 @@ export class RoomEngine {
   }
 
   /** Fire every phase deadline that has passed (several can be due at once). */
-  private runTimers(): void {
+  private runTimers(now: number): void {
     for (let i = 0; i < 20; i++) {
       const session = this.state.session;
-      const now = this.deps.now();
       if (session?.overlay) {
         if (session.overlay.endsAt === null || now < session.overlay.endsAt) return;
         this.closeOverlay();
@@ -1146,7 +1147,7 @@ export class RoomEngine {
     this.deps.close(connId, CLOSE_ENDED, reason);
   }
 
-  private nextAlarm(): number | null {
+  private nextAlarm(now: number): number | null {
     const s = this.state;
     const times: number[] = [];
     for (const p of s.players) {
@@ -1160,7 +1161,6 @@ export class RoomEngine {
     if (s.phaseEndsAt !== null) times.push(s.phaseEndsAt);
     if (s.session?.overlay?.endsAt != null) times.push(s.session.overlay.endsAt);
     // Only future deadlines: a passed one with nothing to do must not re-fire forever.
-    const now = this.deps.now();
     const future = times.filter((t) => t > now);
     return future.length > 0 ? Math.min(...future) : null;
   }
@@ -1170,12 +1170,15 @@ export class RoomEngine {
   }
 
   /** Persist, re-arm the alarm and push views if anything changed. */
-  private commit(): void {
+  private commit(now = this.deps.now()): void {
     if (!this.dirty || this.state.ended) return;
+    // A handler can leave a deadline already due (resuming a pause with no time left): run it
+    // now, because nextAlarm only keeps future deadlines.
+    this.runTimers(now);
     this.dirty = false;
     this.state.version++;
     this.deps.save(this.state);
-    this.deps.setAlarm(this.nextAlarm());
+    this.deps.setAlarm(this.nextAlarm(now));
     this.broadcast();
   }
 
