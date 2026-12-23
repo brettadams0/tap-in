@@ -13,6 +13,8 @@ export default tseslint.config(
       '**/playwright-report/**',
       '**/test-results/**',
       'design/**',
+      '.context/**',
+      'apps/web/public/spine/**',
       '**/worker-configuration.d.ts',
     ],
   },

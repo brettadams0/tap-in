@@ -12,7 +12,7 @@ concurrency:
 jobs:
   check:
     name: Lint, typecheck, unit + integration tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
 
   e2e:
     name: E2E (WebKit iPhone + Chromium Pixel)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
